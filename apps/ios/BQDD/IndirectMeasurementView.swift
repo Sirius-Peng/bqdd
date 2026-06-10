@@ -9,12 +9,12 @@ struct IndirectMeasurementView: View {
     }
 
     @State private var symbol: String = "y"
-    @State private var formula: String = "sind(theta) * L"
+    @State private var formula: String = "L * W"
     @State private var coverageFactorText: String = "2"
 
     @State private var variables: [VarRow] = [
-        VarRow(id: UUID(), name: "theta", valueText: "30", uncertaintyText: "0.5"),
-        VarRow(id: UUID(), name: "L", valueText: "2", uncertaintyText: "0.01"),
+        VarRow(id: UUID(), name: "L", valueText: "2", uncertaintyText: "0.053851648"),
+        VarRow(id: UUID(), name: "W", valueText: "3", uncertaintyText: "0.053851648"),
     ]
 
     @State private var result: IndirectMeasurementResult?
@@ -147,11 +147,23 @@ private struct ResultRow: View {
         HStack {
             Text(title)
             Spacer()
-            Text(value)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
-                .textSelection(.enabled)
-                .accessibilityIdentifier(valueIdentifier ?? "")
+            resultValue
         }
+    }
+
+    @ViewBuilder
+    private var resultValue: some View {
+        if let valueIdentifier {
+            valueText.accessibilityIdentifier(valueIdentifier)
+        } else {
+            valueText
+        }
+    }
+
+    private var valueText: some View {
+        Text(value)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.trailing)
+            .textSelection(.enabled)
     }
 }

@@ -3,7 +3,7 @@
 
 ## 运行
 
-打开 [BQDD.xcodeproj](file:///Users/nh_y/Desktop/不确定度/bqdd/BQDD.xcodeproj) 或使用命令行：
+打开 `BQDD.xcodeproj` 或使用命令行：
 
 ```bash
 xcodebuild -project BQDD.xcodeproj -scheme BQDD -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' test

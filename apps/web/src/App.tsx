@@ -98,6 +98,11 @@ const initialBatch: BatchFormState = {
   ]
 };
 
+function parseNumberInput(value: string): number {
+  const trimmed = value.trim();
+  return trimmed ? Number(trimmed) : Number.NaN;
+}
+
 function App() {
   const [activeTab, setActiveTab] = useState<Tab>("direct");
   const [direct, setDirect] = useState(initialDirect);
@@ -131,7 +136,7 @@ function App() {
         instrumentError: Number(direct.instrumentError) || 0,
         instrumentErrorUnit: direct.instrumentErrorUnit,
         data: direct.data.map((point) => ({
-          value: Number(point.valueText),
+          value: parseNumberInput(point.valueText),
           unit: point.unit
         }))
       });
@@ -142,15 +147,15 @@ function App() {
         coverageFactor: Number(indirect.coverageFactor) || 2,
         variables: indirect.variables.map((variable) => ({
           name: variable.name.trim(),
-          value: Number(variable.valueText),
-          standardUncertainty: Number(variable.uncertaintyText)
+          value: parseNumberInput(variable.valueText),
+          standardUncertainty: parseNumberInput(variable.uncertaintyText)
         }))
       });
 
       const constants = Object.fromEntries(
         batch.constants
           .filter((constant) => constant.name.trim())
-          .map((constant) => [constant.name.trim(), Number(constant.valueText)])
+          .map((constant) => [constant.name.trim(), parseNumberInput(constant.valueText)])
       );
       const batchResult = calculateBatch(
         batch.formula,
@@ -210,8 +215,17 @@ function App() {
 
   async function copyResults() {
     const text = JSON.stringify(results, null, 2);
-    await navigator.clipboard?.writeText(text);
-    setMessage("结果 JSON 已复制。");
+    try {
+      if (!navigator.clipboard?.writeText) {
+        setMessage("当前环境不支持剪贴板写入。");
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setMessage("结果 JSON 已复制。");
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "权限被拒绝";
+      setMessage(`复制失败：${reason}`);
+    }
   }
 
   function exportResults() {
@@ -221,7 +235,7 @@ function App() {
     anchor.href = url;
     anchor.download = "uncertainty-results.json";
     anchor.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 
   return (

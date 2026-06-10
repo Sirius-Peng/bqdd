@@ -127,12 +127,24 @@ private struct ResultRow: View {
         HStack {
             Text(title)
             Spacer()
-            Text(unitText)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
-                .textSelection(.enabled)
-                .accessibilityIdentifier(valueIdentifier ?? "")
+            resultValue
         }
+    }
+
+    @ViewBuilder
+    private var resultValue: some View {
+        if let valueIdentifier {
+            valueText.accessibilityIdentifier(valueIdentifier)
+        } else {
+            valueText
+        }
+    }
+
+    private var valueText: some View {
+        Text(unitText)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.trailing)
+            .textSelection(.enabled)
     }
 
     private var unitText: String {

@@ -1,4 +1,4 @@
-import { evaluate } from "mathjs";
+import { compile } from "mathjs";
 
 export type QuantityType =
   | "dimensionless"
@@ -153,6 +153,12 @@ const reservedSymbols = new Set([
   "max"
 ]);
 
+interface CompiledFormula {
+  evaluate(scope: Record<string, number>): unknown;
+}
+
+const compiledFormulaCache = new Map<string, CompiledFormula>();
+
 export function convertUnit(value: number, fromUnit: string, toUnit: string, quantityType: QuantityType): number {
   if (fromUnit === toUnit) return value;
   if (quantityType === "temperature") {
@@ -173,7 +179,12 @@ export function extractSymbols(formula: string): string[] {
 }
 
 export function evaluateFormula(formula: string, context: Record<string, number>): number {
-  const result = evaluate(formula, context);
+  let compiled = compiledFormulaCache.get(formula);
+  if (!compiled) {
+    compiled = compile(formula) as CompiledFormula;
+    compiledFormulaCache.set(formula, compiled);
+  }
+  const result = compiled.evaluate(context);
   if (typeof result !== "number" || !Number.isFinite(result)) {
     throw new Error("公式结果不是有效数字");
   }

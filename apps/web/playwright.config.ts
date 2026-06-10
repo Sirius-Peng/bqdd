@@ -1,4 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
+
+const useSystemChrome = !process.env.CI && existsSync("/Applications/Google Chrome.app");
+const browserChannel = useSystemChrome ? { channel: "chrome" as const } : {};
 
 export default defineConfig({
   testDir: "./tests",
@@ -13,7 +17,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
-    { name: "mobile", use: { ...devices["Pixel 7"], channel: "chrome" } }
+    { name: "desktop", use: { ...devices["Desktop Chrome"], ...browserChannel } },
+    { name: "mobile", use: { ...devices["Pixel 7"], ...browserChannel } }
   ]
 });

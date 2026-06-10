@@ -9,7 +9,10 @@ SIM_NAME="${SIM_NAME:-iPhone 17}"
 
 cd "$ROOT_DIR"
 
-xcrun swiftc -typecheck "$IOS_DIR/BQDD/UncertaintyEngine.swift" "$IOS_DIR/BQDD/BatchMeasurementView.swift"
+xcrun --sdk iphonesimulator swiftc \
+  -typecheck \
+  -target arm64-apple-ios16.0-simulator \
+  "$IOS_DIR"/BQDD/*.swift
 
 DESTINATIONS="$(xcodebuild -showdestinations -project "$PROJECT_PATH" -scheme "$SCHEME" 2>&1 || true)"
 if ! grep -Eq "^[[:space:]]*\\{ platform:iOS Simulator," <<<"$DESTINATIONS"; then
