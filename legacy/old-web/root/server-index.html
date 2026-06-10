@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BIT 在线工具入口</title>
+  <style>
+    :root {
+      --bg-a: #f4f1ea;
+      --bg-b: #d8e6f2;
+      --card: rgba(255, 250, 243, 0.92);
+      --line: #cdbda7;
+      --ink: #1b252a;
+      --muted: #55656f;
+      --brand: #1b5e7a;
+      --brand-2: #2f8f63;
+      --brand-3: #9a6a2f;
+      --shadow: 0 18px 48px rgba(27, 94, 122, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Source Han Serif SC", "STSong", "Songti SC", serif;
+      background:
+        radial-gradient(1100px 560px at 0% 0%, rgba(255, 255, 255, 0.72), transparent 52%),
+        radial-gradient(900px 520px at 100% 0%, rgba(27, 94, 122, 0.16), transparent 56%),
+        linear-gradient(145deg, var(--bg-a), var(--bg-b));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: 26px 28px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      min-height: 72px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    a.button {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    a.button:hover {
+      transform: translateY(-1px);
+    }
+
+    a.button.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    a.button.secondary {
+      background: var(--brand-2);
+      color: #fff;
+      border-color: var(--brand-2);
+    }
+
+    a.button.tertiary {
+      background: var(--brand-3);
+      color: #fff;
+      border-color: var(--brand-3);
+    }
+
+    .foot {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero, .card {
+        border-radius: 16px;
+      }
+
+      .hero {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <h1>BIT 在线工具入口</h1>
+      <p>当前服务器同时承载三套业务系统。通过下方入口可以分别进入第二课堂在线工具、班车抢票系统和不确定度计算页面，互不影响，独立运行。</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag">Second Course</span>
+        <h2>第二课堂工具</h2>
+        <p>用于课程扫描、自动报名、报名状态刷新、二维码查看与后台管理，现已部署为 Web 版本。</p>
+        <div class="meta">
+          <div>访问路径：`/tool`</div>
+          <div>适用场景：第二课堂课程管理与自动化操作</div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/tool">进入工具</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">BIT Bus Grab</span>
+        <h2>班车抢票系统</h2>
+        <p>支持多用户登录、独立凭证配置、抢票任务管理、座位优先级与代理抓取凭证。</p>
+        <div class="meta">
+          <div>访问路径：`/bus`</div>
+          <div>适用场景：班车查询、选座和抢票任务管理</div>
+        </div>
+        <div class="actions">
+          <a class="button secondary" href="/bus">进入系统</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Uncertainty</span>
+        <h2>不确定度计算</h2>
+        <p>用于科学测量数据处理与不确定度分析，支持输入实验数据并进行统计与图表展示。</p>
+        <div class="meta">
+          <div>访问路径：`/uncertainty/`</div>
+          <div>适用场景：实验数据处理、误差分析与结果可视化</div>
+        </div>
+        <div class="actions">
+          <a class="button tertiary" href="/uncertainty/">进入页面</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="foot">服务器根目录现在作为统一入口页使用。</div>
+  </main>
+</body>
+</html>
