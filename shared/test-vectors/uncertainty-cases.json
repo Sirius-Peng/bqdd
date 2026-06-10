@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "tolerance": 1e-6,
+  "directMeasurement": {
+    "description": "Length repeated measurements with rectangular instrument uncertainty.",
+    "symbol": "L",
+    "quantityType": "length",
+    "displayUnit": "cm",
+    "coverageFactor": 2,
+    "instrumentError": {
+      "value": 0.5,
+      "unit": "mm"
+    },
+    "data": [
+      { "value": 10.0, "unit": "cm" },
+      { "value": 10.1, "unit": "cm" },
+      { "value": 9.9, "unit": "cm" }
+    ],
+    "expected": {
+      "count": 3,
+      "mean": 10.0,
+      "standardDeviation": 0.1,
+      "typeA": 0.05773502691896237,
+      "typeB": 0.02886751345948129,
+      "combinedStandardUncertainty": 0.0645497224367901,
+      "expandedUncertainty": 0.1290994448735802,
+      "relativeExpandedUncertainty": 0.012909944487358018
+    }
+  },
+  "indirectMeasurement": {
+    "description": "Area propagation from two independent length variables.",
+    "symbol": "A",
+    "formula": "L * W",
+    "coverageFactor": 2,
+    "variables": [
+      { "name": "L", "value": 2.0, "standardUncertainty": 0.053851648 },
+      { "name": "W", "value": 3.0, "standardUncertainty": 0.053851648 }
+    ],
+    "expected": {
+      "value": 6.0,
+      "combinedStandardUncertainty": 0.1941648781322378,
+      "expandedUncertainty": 0.3883297562644756,
+      "relativeExpandedUncertainty": 0.06472162604407926
+    }
+  },
+  "batchCalculation": {
+    "description": "Batch formula with constants and one invalid row.",
+    "formula": "a + b + c",
+    "variables": ["a", "b"],
+    "constants": { "c": 1.5 },
+    "rows": [
+      { "a": 1.0, "b": 2.0 },
+      { "a": 4.0, "b": null },
+      { "a": 2.5, "b": 3.5 }
+    ],
+    "expected": {
+      "validCount": 2,
+      "values": [4.5, null, 7.5],
+      "mean": 6.0,
+      "standardDeviation": 2.1213203435596424,
+      "typeA": 1.4999999999999998
+    }
+  },
+  "regression": {
+    "description": "Least-squares line for scatter plot verification.",
+    "x": [1.0, 2.0, 3.0, 4.0],
+    "y": [2.0, 4.1, 5.9, 8.2],
+    "expected": {
+      "slope": 2.0400000000000005,
+      "intercept": -0.0500000000000016,
+      "r2": 0.9979856115107913
+    }
+  }
+}
